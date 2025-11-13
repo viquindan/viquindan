@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 
 @Component({
   selector: 'app-open-question',
@@ -6,5 +6,5 @@ import { Component } from '@angular/core';
   styleUrls: ['./open-question.component.scss']
 })
 export class OpenQuestionComponent {
-
+  @Input() exercise: any;
 }

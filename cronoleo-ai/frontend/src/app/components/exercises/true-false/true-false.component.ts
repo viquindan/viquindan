@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 
 @Component({
   selector: 'app-true-false',
@@ -6,5 +6,5 @@ import { Component } from '@angular/core';
   styleUrls: ['./true-false.component.scss']
 })
 export class TrueFalseComponent {
-
+  @Input() exercise: any;
 }

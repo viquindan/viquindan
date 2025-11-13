@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, Input } from '@angular/core';
 
 @Component({
   selector: 'app-sequence',
@@ -6,5 +6,5 @@ import { Component } from '@angular/core';
   styleUrls: ['./sequence.component.scss']
 })
 export class SequenceComponent {
-
+  @Input() exercise: any;
 }
