@@ -1,0 +1,117 @@
+<div class="advanced-course-container">
+  <div class="form-header">
+    <h1>Crear Curso Personalizado</h1>
+    <p>Configura tu curso de aprendizaje con IA</p>
+  </div>
+
+  <form class="course-form" (ngSubmit)="onSubmit()">
+    <div class="form-section">
+      <h3>Información del Curso</h3>
+
+      <div class="form-group">
+        <label for="subject">Materia *</label>
+        <input
+          type="text"
+          id="subject"
+          [(ngModel)]="course.subject"
+          name="subject"
+          placeholder="Ej: Biología, Historia, Matemáticas"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="topic">Tema Específico *</label>
+        <input
+          type="text"
+          id="topic"
+          [(ngModel)]="course.topic"
+          name="topic"
+          placeholder="Ej: Fotosíntesis, Segunda Guerra Mundial"
+          required
+        />
+      </div>
+
+      <div class="form-group">
+        <label for="ageRange">Dificultad: Rango de Edad *</label>
+        <select
+          id="ageRange"
+          [(ngModel)]="course.ageRange"
+          name="ageRange"
+          required
+        >
+          <option value="">Selecciona un rango</option>
+          <option *ngFor="let level of difficultyLevels" [value]="level.value">
+            {{ level.label }}
+          </option>
+        </select>
+      </div>
+
+      <div class="form-group checkbox-group">
+        <label>
+          <input
+            type="checkbox"
+            [(ngModel)]="course.isGradable"
+            name="isGradable"
+          />
+          <span>Tipo de actividad: Calificable</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h3>Ejercicios</h3>
+      <p class="section-description">Selecciona los tipos de ejercicios y la cantidad de cada uno</p>
+
+      <div class="exercises-grid">
+        <div class="exercise-item" *ngFor="let exercise of exerciseTypes">
+          <span class="exercise-name">{{ exercise.name }}</span>
+          <div class="quantity-control">
+            <button
+              type="button"
+              class="btn-quantity"
+              (click)="decrementExercise(exercise)"
+              [disabled]="exercise.quantity === 0"
+            >
+              -
+            </button>
+            <span class="quantity-display">{{ exercise.quantity }}</span>
+            <button
+              type="button"
+              class="btn-quantity"
+              (click)="incrementExercise(exercise)"
+            >
+              +
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="total-exercises">
+        Total de ejercicios: <strong>{{ getTotalExercises() }}</strong>
+      </div>
+    </div>
+
+    <div *ngIf="errorMessage" class="error-message">
+      {{ errorMessage }}
+    </div>
+
+    <div class="form-actions">
+      <button
+        type="button"
+        class="btn-secondary"
+        routerLink="/"
+      >
+        Cancelar
+      </button>
+      <button
+        type="submit"
+        class="btn-primary"
+        [disabled]="!isFormValid() || isLoading"
+      >
+        <span *ngIf="!isLoading">Crear Curso</span>
+        <span *ngIf="isLoading">Creando...</span>
+      </button>
+    </div>
+  </form>
+</div>

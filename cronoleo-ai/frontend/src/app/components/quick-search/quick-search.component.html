@@ -1,0 +1,34 @@
+<div class="quick-search-container">
+  <div class="search-header">
+    <h1 class="main-title">Cronoleo AI</h1>
+    <h2 class="search-question">¿Qué quieres aprender hoy?</h2>
+  </div>
+
+  <div class="search-box">
+    <input
+      type="text"
+      class="search-input"
+      [(ngModel)]="searchTopic"
+      (keypress)="onKeyPress($event)"
+      placeholder="Ingresa un tema... (ej: Fotosíntesis, Segunda Guerra Mundial, Ecuaciones cuadráticas)"
+      [disabled]="isLoading"
+    />
+    <button
+      class="search-button"
+      (click)="onSearch()"
+      [disabled]="isLoading || !searchTopic.trim()"
+    >
+      <span *ngIf="!isLoading">Buscar</span>
+      <span *ngIf="isLoading" class="loading-spinner">⏳</span>
+    </button>
+  </div>
+
+  <div *ngIf="errorMessage" class="error-message">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="isLoading" class="loading-message">
+    <p>Generando tu curso personalizado con IA...</p>
+    <p class="loading-subtitle">Esto puede tomar unos segundos</p>
+  </div>
+</div>

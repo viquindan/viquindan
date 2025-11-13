@@ -1,0 +1,64 @@
+.multiple-choice-exercise {
+  .question {
+    margin-bottom: 1.5rem;
+
+    p {
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: #333;
+      line-height: 1.6;
+    }
+  }
+
+  .options {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    .option {
+      display: flex;
+      align-items: center;
+      padding: 1rem;
+      background: #f8f9fa;
+      border: 2px solid #e0e0e0;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: all 0.3s;
+
+      &:hover {
+        background: #f0f4ff;
+        border-color: #667eea;
+      }
+
+      &.selected {
+        background: #667eea;
+        border-color: #667eea;
+        color: white;
+
+        .option-letter {
+          background: white;
+          color: #667eea;
+        }
+      }
+
+      .option-letter {
+        min-width: 40px;
+        height: 40px;
+        background: #667eea;
+        color: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        margin-right: 1rem;
+        transition: all 0.3s;
+      }
+
+      .option-text {
+        flex: 1;
+        font-size: 1rem;
+      }
+    }
+  }
+}

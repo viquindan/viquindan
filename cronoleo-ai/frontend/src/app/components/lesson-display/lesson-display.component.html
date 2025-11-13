@@ -1,0 +1,122 @@
+<div class="lesson-container">
+  <div *ngIf="isLoading" class="loading">
+    <p>Cargando contenido...</p>
+  </div>
+
+  <div *ngIf="!isLoading && currentView === 'content' && courseContent" class="content-view">
+    <div class="lesson-header">
+      <h1>Lección de Aprendizaje</h1>
+    </div>
+
+    <section class="lesson-section">
+      <h2>Introducción</h2>
+      <div class="content-box">
+        <p>{{ courseContent.introduction }}</p>
+      </div>
+    </section>
+
+    <section class="lesson-section">
+      <h2>Conceptos Principales</h2>
+      <div class="concepts-list">
+        <div *ngFor="let concept of courseContent.mainConcepts; let i = index" class="concept-item">
+          <div class="concept-number">{{ i + 1 }}</div>
+          <div class="concept-text">{{ concept }}</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-section">
+      <h2>Ejemplos Prácticos</h2>
+      <div class="examples-list">
+        <div *ngFor="let example of courseContent.practicalExamples" class="example-item">
+          <p>{{ example }}</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="lesson-section" *ngIf="courseContent.additionalInfo">
+      <h2>Información Adicional</h2>
+      <div class="content-box">
+        <p>{{ courseContent.additionalInfo }}</p>
+      </div>
+    </section>
+
+    <div class="action-buttons">
+      <button class="btn-secondary" (click)="onContinueLearning()" [disabled]="isLoading">
+        Seguir Aprendiendo
+      </button>
+      <button class="btn-primary" (click)="onStartStandardTest()" [disabled]="isLoading">
+        Hacer Prueba Estándar
+      </button>
+    </div>
+  </div>
+
+  <div *ngIf="!isLoading && currentView === 'exercises'" class="exercises-view">
+    <div class="exercises-header">
+      <button class="btn-back" (click)="backToContent()">← Volver al contenido</button>
+      <h1>Prueba Estándar</h1>
+      <p>Responde las siguientes {{ exercises.length }} preguntas</p>
+    </div>
+
+    <div class="exercises-list">
+      <div *ngFor="let exercise of exercises; let i = index" class="exercise-card">
+        <div class="exercise-header">
+          <span class="exercise-number">Pregunta {{ i + 1 }}</span>
+          <span class="exercise-type">{{ exercise.type }}</span>
+        </div>
+
+        <!-- Multiple Choice -->
+        <app-multiple-choice
+          *ngIf="exercise.type === 'multiple_choice'"
+          [exercise]="exercise">
+        </app-multiple-choice>
+
+        <!-- True/False -->
+        <app-true-false
+          *ngIf="exercise.type === 'true_false'"
+          [exercise]="exercise">
+        </app-true-false>
+
+        <!-- Fill Blank -->
+        <app-fill-blank
+          *ngIf="exercise.type === 'fill_blank'"
+          [exercise]="exercise">
+        </app-fill-blank>
+
+        <!-- Matching -->
+        <app-matching
+          *ngIf="exercise.type === 'matching'"
+          [exercise]="exercise">
+        </app-matching>
+
+        <!-- Memory -->
+        <app-memory
+          *ngIf="exercise.type === 'memory'"
+          [exercise]="exercise">
+        </app-memory>
+
+        <!-- Word Search -->
+        <app-word-search
+          *ngIf="exercise.type === 'word_search'"
+          [exercise]="exercise">
+        </app-word-search>
+
+        <!-- Sequence -->
+        <app-sequence
+          *ngIf="exercise.type === 'sequence'"
+          [exercise]="exercise">
+        </app-sequence>
+
+        <!-- Open Question -->
+        <app-open-question
+          *ngIf="exercise.type === 'open_question'"
+          [exercise]="exercise">
+        </app-open-question>
+      </div>
+    </div>
+
+    <div class="submit-section">
+      <button class="btn-submit">Enviar Respuestas</button>
+    </div>
+  </div>
+</div>

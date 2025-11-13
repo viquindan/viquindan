@@ -1,0 +1,17 @@
+<div class="multiple-choice-exercise">
+  <div class="question">
+    <p>{{ exercise.question }}</p>
+  </div>
+
+  <div class="options">
+    <div
+      *ngFor="let option of exercise.data?.options; let i = index"
+      class="option"
+      [class.selected]="selectedAnswer === i"
+      (click)="selectAnswer(i)"
+    >
+      <div class="option-letter">{{ getOptionLetter(i) }}</div>
+      <div class="option-text">{{ option }}</div>
+    </div>
+  </div>
+</div>
