@@ -6,14 +6,25 @@ return [
     'bootstrap' => ['log'],
     'components' => [
         'request' => [
-            'enableCsrfValidation' => false,
+            'cookieValidationKey' => 'your-secret-validation-key-here',
             'parsers' => [
                 'application/json' => 'yii\web\JsonParser',
             ]
         ],
         'response' => [
-            'format' => yii\web\Response::FORMAT_JSON,
             'charset' => 'UTF-8',
+        ],
+        'session' => [
+            'class' => 'yii\web\Session',
+            'name' => 'cronoleo-session',
+        ],
+        'user' => [
+            'identityClass' => 'app\models\User',
+            'enableAutoLogin' => true,
+            'loginUrl' => ['site/login'],
+        ],
+        'errorHandler' => [
+            'errorAction' => 'site/error',
         ],
         'db' => require __DIR__ . '/db.php',
         'urlManager' => [
@@ -21,6 +32,9 @@ return [
             'showScriptName' => false,
             'enableStrictParsing' => false,
             'rules' => [
+                '' => 'site/index',
+                'login' => 'site/login',
+                'logout' => 'site/logout',
                 'POST api/course/quick-search' => 'course/quick-search',
                 'POST api/course/create' => 'course/create',
                 'GET api/course/<id:\d+>' => 'course/view',
@@ -40,8 +54,5 @@ return [
             ],
         ],
     ],
-    'params' => [
-        'claudeApiKey' => getenv('CLAUDE_API_KEY') ?: 'your-claude-api-key-here',
-        'claudeApiUrl' => 'https://api.anthropic.com/v1/messages',
-    ],
+    'params' => require __DIR__ . '/params.php',
 ];
